@@ -1,0 +1,11 @@
+{
+  "name": "chattree",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "setup": "node scripts/setup-pdf-local.mjs",
+    "dev": "node scripts/dev-all.mjs",
+    "install:all": "node scripts/install-all.mjs",
+    "setup:deps": "node scripts/install-all.mjs"
+  }
+}

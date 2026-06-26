@@ -1,0 +1,102 @@
+{
+  "llm": {
+    "defaultProvider": "openrouter",
+    "defaultModel": "openai/gpt-5.3-chat"
+  },
+  "segment": {
+    "defaultLabelPrefix": "Branch"
+  },
+  "context": {
+    "lastNMessages": 2,
+    "maxParentNodes": 6
+  },
+  "attachments": {
+    "pdf": {
+      "enabled": true,
+      "maxSizeMB": 20
+    }
+  },
+  "memory": {
+    "externalPdf": {
+      "enabled": true,
+      "firstTurnFulltext": {
+        "enabled": true,
+        "preferFulltextOverRetrieval": true,
+        "maxPromptTokens": 60000,
+        "maxDocsPerTurn": 3,
+        "reserveResponseTokens": 4096,
+        "injectPageMarkers": true,
+        "failOnTokenLimit": true
+      },
+      "retrieval": {
+        "keyword": {
+          "enabled": true,
+          "topK": 30,
+          "minScore": 0.05,
+          "minKeywordOverlap": 1
+        },
+        "embedding": {
+          "enabled": true,
+          "provider": "ollama",
+          "model": "bge-m3",
+          "baseUrl": "http://127.0.0.1:11434",
+          "topK": 40,
+          "minScore": 0.2,
+          "cacheEmbeddings": true,
+          "cachePath": "server/data/embedding_cache.sqlite"
+        },
+        "queryExpansion": {
+          "enabled": false,
+          "targetLanguages": [
+            "en"
+          ],
+          "maxVariants": 1
+        },
+        "rerank": {
+          "finalTopK": 12,
+          "weights": {
+            "keyword": 0.3,
+            "vector": 0.5,
+            "recency": 0.1,
+            "attachmentPriority": 0.07,
+            "pageDiversity": 0.03
+          },
+          "mmr": {
+            "enabled": true,
+            "lambda": 0.75
+          }
+        },
+        "budget": {
+          "maxPromptTokens": 1600,
+          "maxChunksPerTurn": 8,
+          "reserveResponseTokens": 1200,
+          "budgetHardCapTokens": 4000
+        },
+        "docFirst": {
+          "enabled": true,
+          "docTopK": 2,
+          "chunksPerDoc": 4,
+          "injectManifest": true,
+          "injectDocSummary": true,
+          "maxManifestDocs": 8,
+          "summaryCharBudget": 8000,
+          "summaryFallbackEnabled": true,
+          "docSummaryMaxTokensInPrompt": 600
+        }
+      }
+    }
+  },
+  "server": {
+    "port": 3001
+  },
+  "webSearch": {
+    "enabled": true,
+    "maxResults": 3,
+    "maxRounds": 2,
+    "searchDepth": "advanced",
+    "includeAnswer": true,
+    "includeRawContent": false,
+    "includeDomains": [],
+    "excludeDomains": []
+  }
+}

@@ -1,0 +1,3 @@
+ALTER TABLE messages ADD COLUMN has_search INTEGER NOT NULL DEFAULT 0;
+
+ALTER TABLE messages ADD COLUMN search_items TEXT;

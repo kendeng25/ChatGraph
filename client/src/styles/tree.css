@@ -1,0 +1,671 @@
+@import "reactflow/dist/style.css";
+
+.workspace-page {
+  min-height: 100dvh;
+  height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 4fr);
+  gap: 16px;
+  padding: 16px;
+  background: linear-gradient(180deg, #e2e8f0 0%, #f1f5f9 100%);
+  overflow: hidden;
+}
+
+.workspace-chat,
+.workspace-tree {
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+.workspace-tree {
+  height: 100%;
+  position: relative;
+}
+
+.chat-page.workspace-embedded {
+  min-height: 100%;
+  height: 100%;
+  padding: 0;
+}
+
+.chat-page.workspace-embedded .chat-panel {
+  width: 100%;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+.chat-page.workspace-embedded .messages-shell {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+}
+
+.chat-page.workspace-embedded .message-list {
+  flex: 1;
+  height: 100%;
+  min-height: 0;
+  max-height: none;
+  resize: both;
+}
+
+.tree-panel {
+  height: 100%;
+  min-height: 0;
+  border: 1px solid #cbd5e1;
+  border-radius: 16px;
+  background: #fff7ed;
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  overflow: hidden;
+}
+
+.branches-panel {
+  border: 1px solid #cbd5e1;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 14px 28px rgba(15, 23, 42, 0.08);
+  padding: 14px;
+  display: grid;
+  grid-template-rows: auto 1fr 1fr auto;
+  gap: 10px;
+  overflow: auto;
+  min-height: 280px;
+}
+
+.branches-title {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.branches-section {
+  border: 1px solid #dbe3ec;
+  border-radius: 10px;
+  padding: 10px;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.branches-section h3 {
+  margin: 0;
+  font-size: 1.02rem;
+  color: #1e293b;
+}
+
+.branches-active {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+.branches-target {
+  margin: 0;
+  font-size: 0.92rem;
+  color: #475569;
+}
+
+.branches-inline-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  align-items: center;
+}
+
+.branches-inline-fork {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.branches-inline-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.branches-merge-select {
+  min-height: 108px;
+  background: #ffffff;
+}
+
+.branches-merge-anchors {
+  display: grid;
+  gap: 8px;
+}
+
+.branches-merge-anchor-item {
+  display: grid;
+  gap: 6px;
+}
+
+.branches-merge-anchor-item span {
+  font-size: 0.82rem;
+  color: #475569;
+}
+
+.branches-section select,
+.branches-section input {
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 9px 11px;
+  font: inherit;
+  font-size: 0.98rem;
+}
+
+.branches-section button {
+  border: 0;
+  border-radius: 8px;
+  padding: 8px 12px;
+  background: #0f766e;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.96rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.branches-inline-actions button:last-child {
+  background: #dc2626;
+}
+
+.branches-error {
+  margin: 0;
+  border: 1px solid #ef4444;
+  border-radius: 8px;
+  background: #fee2e2;
+  color: #7f1d1d;
+  padding: 8px 10px;
+}
+
+.tree-header h2 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.tree-header p {
+  margin: 2px 0 0;
+  color: #64748b;
+}
+
+.tree-toolbar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tree-toolbar button {
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #f8fafc;
+  color: #0f172a;
+  padding: 7px 10px;
+  cursor: pointer;
+}
+
+.tree-error {
+  margin: 0;
+  border: 1px solid #ef4444;
+  border-radius: 8px;
+  background: #fee2e2;
+  color: #7f1d1d;
+  padding: 8px 10px;
+}
+
+/* ============================================
+   Branch Action Buttons (inside tree canvas)
+   ============================================ */
+
+.branch-action-buttons {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.branch-action-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  color: #ffffff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1rem;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.22);
+  transition: transform 0.15s, box-shadow 0.15s;
+  padding: 0;
+}
+
+.branch-action-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 5px 14px rgba(15, 23, 42, 0.3);
+}
+
+/* ============================================
+   Branch Dialog (Switch / Fork / Merge modals)
+   ============================================ */
+
+.branch-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  z-index: 50;
+}
+
+.branch-dialog {
+  width: min(100%, 380px);
+  background: #ffffff;
+  border-radius: 14px;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.2);
+  padding: 18px;
+  display: grid;
+  gap: 12px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.branch-dialog--wide {
+  width: min(100%, 460px);
+}
+
+.branch-dialog h2 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #0f172a;
+}
+
+.branch-dialog-desc {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #475569;
+}
+
+.branch-dialog select,
+.branch-dialog input {
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 9px 11px;
+  font: inherit;
+  font-size: 0.9rem;
+  background: #ffffff;
+}
+
+.branch-dialog-row {
+  display: flex;
+  gap: 8px;
+}
+
+.branch-dialog-action {
+  border: 0;
+  border-radius: 8px;
+  padding: 9px 14px;
+  background: #0f766e;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.branch-dialog-action:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.branch-dialog-secondary {
+  flex: 1;
+  border: 0;
+  border-radius: 8px;
+  padding: 8px 12px;
+  background: #e2e8f0;
+  color: #0f172a;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.branch-dialog-secondary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.branch-dialog-danger {
+  flex: 1;
+  border: 0;
+  border-radius: 8px;
+  padding: 8px 12px;
+  background: #dc2626;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.branch-dialog-danger:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.branch-dialog-error {
+  margin: 0;
+  border: 1px solid #ef4444;
+  border-radius: 8px;
+  background: #fee2e2;
+  color: #7f1d1d;
+  padding: 8px 10px;
+  font-size: 0.82rem;
+}
+
+.branch-merge-select {
+  min-height: 108px;
+}
+
+.branch-merge-anchors {
+  display: grid;
+  gap: 8px;
+}
+
+.branch-merge-anchor-item {
+  display: grid;
+  gap: 4px;
+}
+
+.branch-merge-anchor-item span {
+  font-size: 0.82rem;
+  color: #475569;
+}
+
+.tree-canvas-wrap {
+  border: 1px solid #dbe3ec;
+  border-radius: 12px;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  resize: both;
+  position: relative;
+  background: #ffffff;
+}
+
+/* Override ReactFlow's renderer/viewport to match tree panel background */
+.tree-canvas-wrap .react-flow__renderer,
+.tree-canvas-wrap .react-flow__viewport {
+  background: #ffffff;
+}
+
+.tree-hover-preview {
+  position: absolute;
+  z-index: 15;
+  width: min(360px, calc(100% - 24px));
+  background: rgba(148, 163, 184, 0.25);
+  color: #0f172a;
+  border: 1px solid rgba(148, 163, 184, 0.5);
+  border-radius: 10px;
+  padding: 10px 12px;
+  backdrop-filter: blur(4px);
+  pointer-events: none;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.26);
+}
+
+.tree-hover-preview p {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+
+.tree-hover-preview p + p {
+  margin-top: 8px;
+}
+
+.segment-node {
+  min-width: 150px;
+  border-radius: 12px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  padding: 10px 12px;
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.09);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.segment-node.is-selected {
+  box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.16), 0 8px 18px rgba(15, 23, 42, 0.09);
+}
+
+.segment-node-label {
+  display: block;
+  margin: 0;
+  color: #0f172a;
+  font-size: 0.92rem;
+  letter-spacing: 0.01em;
+  text-align: center;
+}
+
+.segment-node .segment-handle {
+  width: 8px;
+  height: 8px;
+  background: #94a3b8;
+  border: 1px solid #ffffff;
+}
+
+.segment-node-root {
+  border-color: #2563eb;
+}
+
+.segment-node-fork {
+  border-color: #f59e0b;
+}
+
+.segment-node-tip {
+  border-color: #0f766e;
+}
+
+.segment-node-merge {
+  border-color: #6d28d9;
+}
+
+.interactive-node-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+}
+
+.interactive-node {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  border: 2px solid #0f766e;
+  background: #14b8a6;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.2);
+  flex-shrink: 0;
+  position: relative;
+}
+
+.interactive-node .interactive-handle {
+  width: 6px;
+  height: 6px;
+  background: #94a3b8;
+  border: 1px solid #ffffff;
+}
+
+.interactive-node.is-selected {
+  box-shadow: 0 0 0 4px rgba(15, 23, 42, 0.18), 0 4px 10px rgba(15, 23, 42, 0.2);
+}
+
+/* ============================================
+   Node Tags (attachment / search indicators)
+   ============================================ */
+
+.node-tags {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.node-tag {
+  border: none;
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-size: 0.62rem;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 0.12s;
+}
+
+.node-tag:hover {
+  opacity: 0.8;
+}
+
+.node-tag--image {
+  background: #bbf7d0;
+  color: #14532d;
+}
+
+.node-tag--pdf {
+  background: #fecaca;
+  color: #7f1d1d;
+}
+
+.node-tag--search {
+  background: #bfdbfe;
+  color: #1e3a5f;
+}
+
+/* Tag Detail Popup */
+
+.node-tag-popup {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: 6px;
+  min-width: 180px;
+  max-width: 260px;
+  border-radius: 8px;
+  padding: 8px 6px;
+  z-index: 50;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.2);
+}
+
+.node-tag-popup--image {
+  background: #f0fdf4;
+  border: 1px solid #86efac;
+}
+
+.node-tag-popup--pdf {
+  background: #fef2f2;
+  border: 1px solid #fca5a5;
+}
+
+.node-tag-popup--search {
+  background: #eff6ff;
+  border: 1px solid #93c5fd;
+}
+
+.node-tag-popup__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.node-tag-popup__close {
+  border: 0;
+  background: transparent;
+  color: #64748b;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 2px;
+}
+
+.node-tag-popup__close:hover {
+  color: #0f172a;
+}
+
+.node-tag-popup__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  max-height: 160px;
+  overflow-y: auto;
+}
+
+.node-tag-popup__item {
+  font-size: 0.7rem;
+  line-height: 1.35;
+  word-break: break-all;
+}
+
+.node-tag-popup__link {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.node-tag-popup__link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 1160px) {
+  .workspace-page {
+    grid-template-columns: 1fr;
+    min-height: 100%;
+    height: 100%;
+    overflow: auto;
+  }
+
+  .workspace-chat,
+  .workspace-tree {
+    min-height: auto;
+    height: auto;
+  }
+
+  .tree-panel {
+    min-height: 460px;
+  }
+
+  .tree-canvas-wrap {
+    min-height: 360px;
+    height: 360px;
+  }
+}
+
+/* ============================================
+   Context Trail (yellow background path)
+   ============================================ */
+
+.trail-line {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

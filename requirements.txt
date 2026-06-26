@@ -1,0 +1,2 @@
+# Python tooling dependencies for this repository.
+# Keep this file updated when adding Python scripts or tooling.

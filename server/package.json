@@ -1,0 +1,21 @@
+{
+  "name": "chattree-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js",
+    "migrate": "node src/db/migrate.js",
+    "warmup:ollama": "node src/scripts/warmupOllama.js",
+    "warmup:embedding": "node src/scripts/warmupEmbedding.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.8.1",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "multer": "^2.0.2",
+    "pdf-parse": "^1.1.1",
+    "undici": "^8.5.0"
+  }
+}
